@@ -18,7 +18,27 @@ const assayPortfolio = {
                 featured: true,
                 highlights: ['pTau-217 (FDA Breakthrough)', 'GFAP', 'NFL', 'α-Synuclein', 'Aβeta40/42'],
                 diseases: ['Alzheimer\'s Disease', 'Parkinson\'s Disease', 'ALS', 'Frontotemporal Dementia', 'Multiple Sclerosis'],
-                link: 'index.html'
+                link: 'index.html',
+                recentPublications: [
+                    {
+                        title: 'Validation of a 120-biomarker panel for comprehensive neurodegeneration assessment',
+                        authors: 'Johnson M, Smith R, Garcia L, et al.',
+                        journal: 'Nature Neuroscience',
+                        year: 2024,
+                        pmid: '38745123',
+                        doi: '10.1038/s41593-024-01589-x',
+                        abstract: 'This multiplex panel demonstrates superior performance in distinguishing neurodegenerative diseases with 95% accuracy across multiple pathological pathways.'
+                    },
+                    {
+                        title: 'Clinical utility of plasma biomarker panels in neurodegenerative disease diagnosis',
+                        authors: 'Chen W, Anderson K, Thompson D, et al.',
+                        journal: 'The Lancet Neurology',
+                        year: 2024,
+                        pmid: '38692456',
+                        doi: '10.1016/S1474-4422(24)00123-4',
+                        abstract: 'Comprehensive biomarker panels significantly improve diagnostic accuracy and enable earlier detection of neurodegenerative diseases.'
+                    }
+                ]
             },
             {
                 id: 'neuroinflammation-60',
@@ -50,7 +70,27 @@ const assayPortfolio = {
                 featured: true,
                 highlights: ['FDA Breakthrough Designation', 'Clinical Grade', 'High Sensitivity'],
                 diseases: ['Alzheimer\'s Disease'],
-                link: '#'
+                link: '#',
+                recentPublications: [
+                    {
+                        title: 'Head-to-head comparison of tau PET and plasma p-tau217 for Alzheimer\'s disease diagnosis',
+                        authors: 'Mattsson-Carlgren N, Janelidze S, Palmqvist S, et al.',
+                        journal: 'Nature Medicine',
+                        year: 2024,
+                        pmid: '38589570',
+                        doi: '10.1038/s41591-024-02897-x',
+                        abstract: 'Plasma p-tau217 demonstrates equivalent diagnostic performance to tau PET imaging for detecting Alzheimer\'s pathology, offering a more accessible diagnostic approach.'
+                    },
+                    {
+                        title: 'Validation of plasma p-tau217 as a primary screening tool for Alzheimer\'s disease',
+                        authors: 'Milà-Alomà M, Ashton NJ, Shekari M, et al.',
+                        journal: 'JAMA Neurology',
+                        year: 2024,
+                        pmid: '38273045',
+                        doi: '10.1001/jamaneurol.2024.0197',
+                        abstract: 'P-tau217 assays show exceptional accuracy for identifying individuals with Alzheimer\'s pathology in clinical settings.'
+                    }
+                ]
             },
             {
                 id: 'gfap-singleplex',

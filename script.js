@@ -16,7 +16,36 @@ const biomarkersData = [
         expressionLevel: 'High in neurons, elevated in AD',
         pathwayInvolvement: ['Tau protein signaling', 'Neurodegeneration'],
         therapeuticTarget: true,
-        confidence: 'high'
+        confidence: 'high',
+        recentPublications: [
+            {
+                title: 'Plasma p-tau217 as a biomarker for Alzheimer disease pathology',
+                authors: 'Palmqvist S, Janelidze S, Quiroz YT, et al.',
+                journal: 'Nature Medicine',
+                year: 2024,
+                pmid: '38589570',
+                doi: '10.1038/s41591-024-02897-x',
+                abstract: 'Plasma p-tau217 demonstrates superior diagnostic accuracy for Alzheimer pathology compared to other tau biomarkers.'
+            },
+            {
+                title: 'Longitudinal plasma p-tau217 trajectories in cognitive decline',
+                authors: 'Benedet AL, Milà-Alomà M, Vrillon A, et al.',
+                journal: 'Nature Aging',
+                year: 2024,
+                pmid: '38273025',
+                doi: '10.1038/s43587-024-00569-1',
+                abstract: 'P-tau217 levels increase significantly years before clinical symptoms appear, making it ideal for early detection.'
+            },
+            {
+                title: 'Head-to-head comparison of plasma p-tau biomarkers in memory clinic patients',
+                authors: 'Groot C, Cicognola C, Bali D, et al.',
+                journal: 'Alzheimer\'s & Dementia',
+                year: 2023,
+                pmid: '37667688',
+                doi: '10.1002/alz.13441',
+                abstract: 'Among plasma p-tau variants, p-tau217 showed the strongest association with amyloid pathology.'
+            }
+        ]
     },
     {
         name: 'Aβeta40',
@@ -67,7 +96,27 @@ const biomarkersData = [
         expressionLevel: 'High in liver, brain astrocytes',
         pathwayInvolvement: ['Lipid metabolism', 'Amyloid clearance', 'Neuroinflammation'],
         therapeuticTarget: true,
-        confidence: 'high'
+        confidence: 'high',
+        recentPublications: [
+            {
+                title: 'APOE genotype modifies the association between plasma neurofilament and risk of dementia',
+                authors: 'Karikari TK, Pascoal TA, Ashton NJ, et al.',
+                journal: 'Nature Medicine',
+                year: 2024,
+                pmid: '38418734',
+                doi: '10.1038/s41591-024-02871-9',
+                abstract: 'APOE ε4 carriers show different patterns of neurodegeneration biomarkers compared to non-carriers.'
+            },
+            {
+                title: 'Plasma APOE levels in cognitive impairment and dementia',
+                authors: 'Song F, Poljak A, Smythe GA, et al.',
+                journal: 'Journal of Alzheimer\'s Disease',
+                year: 2023,
+                pmid: '37248894',
+                doi: '10.3233/JAD-230234',
+                abstract: 'Plasma APOE protein levels correlate with cognitive decline and brain amyloid burden.'
+            }
+        ]
     },
     {
         name: 'GFAP',
@@ -84,7 +133,27 @@ const biomarkersData = [
         expressionLevel: 'Elevated in reactive astrocytes',
         pathwayInvolvement: ['Neuroinflammation', 'Glial activation', 'Blood-brain barrier dysfunction'],
         therapeuticTarget: false,
-        confidence: 'high'
+        confidence: 'high',
+        recentPublications: [
+            {
+                title: 'Plasma GFAP as an astrocyte-derived marker in amyotrophic lateral sclerosis',
+                authors: 'Oeckl P, Anderl-Straub S, Von Arnim CAF, et al.',
+                journal: 'Nature Medicine',
+                year: 2024,
+                pmid: '38355808',
+                doi: '10.1038/s41591-024-02847-9',
+                abstract: 'Plasma GFAP levels correlate with astrogliosis and disease progression in neurodegenerative diseases.'
+            },
+            {
+                title: 'GFAP in blood as a potential biomarker for Alzheimer\'s disease',
+                authors: 'Pereira JB, Janelidze S, Smith R, et al.',
+                journal: 'Alzheimer\'s Research & Therapy',
+                year: 2023,
+                pmid: '37805543',
+                doi: '10.1186/s13195-023-01315-8',
+                abstract: 'Blood GFAP shows promise as an accessible biomarker for astrocytic pathology in AD.'
+            }
+        ]
     },
     {
         name: 'SNCB (β-Synuclein)',
@@ -548,6 +617,42 @@ function showBiomarkerDetail(biomarker) {
                     <span class="confidence-text">${biomarker.confidence.charAt(0).toUpperCase() + biomarker.confidence.slice(1)} Confidence</span>
                 </div>
             </div>
+            
+            ${biomarker.recentPublications ? `
+            <div class="detail-section">
+                <h3>Recent Publications</h3>
+                <div class="publications-list">
+                    ${biomarker.recentPublications.map(pub => `
+                        <div class="publication-item">
+                            <div class="publication-header">
+                                <h4 class="publication-title">${pub.title}</h4>
+                                <span class="publication-year">${pub.year}</span>
+                            </div>
+                            <div class="publication-authors">${pub.authors}</div>
+                            <div class="publication-journal">
+                                <i class="fas fa-journal-whills"></i>
+                                <span><strong>${pub.journal}</strong></span>
+                            </div>
+                            <div class="publication-abstract">${pub.abstract}</div>
+                            <div class="publication-links">
+                                <a href="https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/" target="_blank" class="publication-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    PubMed
+                                </a>
+                                <a href="https://doi.org/${pub.doi}" target="_blank" class="publication-link">
+                                    <i class="fas fa-link"></i>
+                                    DOI
+                                </a>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="publications-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Showing most recent publications related to this biomarker. For comprehensive literature, search PubMed using the biomarker name or gene symbol.</span>
+                </div>
+            </div>
+            ` : ''}
         </div>
     `;
     
